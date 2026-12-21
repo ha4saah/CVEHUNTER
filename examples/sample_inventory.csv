@@ -1,0 +1,5 @@
+vendor,product,version,os_name,cpe
+apache,log4j,2.14.1,linux,
+openbsd,openssh,9.3p2,linux,
+openssl,openssl,1.1.1w,linux,
+apache,http_server,2.4.57-1+deb12u1,debian,

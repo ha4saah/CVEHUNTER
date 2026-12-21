@@ -1,0 +1,44 @@
+# CVEHUNTER Configuration
+# Secrets (API keys/tokens) must be provided via environment variables or .env,
+# never committed to version control or stored in plaintext in SQLite.
+
+app:
+  name: "CVEHUNTER"
+  version: "1.0.0"
+  theme: "dark_navy"          # dark_navy | slate_contrast
+  safe_lab_mode: true         # Restrict active checks to localhost / RFC1918 lab ranges by default
+
+database:
+  # Leave null/empty to use XDG/OS user data directory (~/.local/share/cvehunter/cvehunter.db)
+  path: ""
+  cache_ttl_seconds: 3600
+
+apis:
+  nvd:
+    base_url: "https://services.nvd.nist.gov/rest/json/cves/2.0"
+    timeout_seconds: 25
+    max_retries: 3
+    rate_limit_unauthenticated: 5     # requests per 30s window
+    rate_limit_authenticated: 50      # requests per 30s window
+  cisa_kev:
+    feed_url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    mirror_url: "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+    timeout_seconds: 30
+  mitre:
+    base_url: "https://cveawg.mitre.org/api/cve"
+    timeout_seconds: 20
+  github:
+    api_url: "https://api.github.com"
+    timeout_seconds: 20
+
+watchlist:
+  poll_interval_minutes: 60
+
+local_api:
+  host: "127.0.0.1"
+  port: 8765
+
+logging:
+  level: "INFO"
+  max_bytes: 5242880
+  backup_count: 3

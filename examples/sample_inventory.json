@@ -1,0 +1,28 @@
+{
+  "inventory": [
+    {
+      "vendor": "apache",
+      "product": "log4j",
+      "version": "2.14.1",
+      "os_name": "linux"
+    },
+    {
+      "vendor": "openbsd",
+      "product": "openssh",
+      "version": "8.9p1",
+      "os_name": "debian"
+    },
+    {
+      "vendor": "openssl",
+      "product": "openssl",
+      "version": "1.1.1k",
+      "os_name": "linux"
+    },
+    {
+      "vendor": "f5",
+      "product": "nginx",
+      "version": "1.24.0",
+      "os_name": "kali"
+    }
+  ]
+}

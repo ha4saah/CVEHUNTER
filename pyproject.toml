@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cvehunter"
+version = "1.0.0"
+description = "CVEHUNTER — Vulnerability Intelligence & Assessment Framework (Research. Detect. Assess. Remediate.)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "CVEHUNTER Contributors" }
+]
+keywords = [
+    "cybersecurity",
+    "vulnerability-management",
+    "cve",
+    "cvss",
+    "cisa-kev",
+    "nvd",
+    "security-assessment",
+    "kali-linux",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Security",
+]
+dependencies = [
+    "httpx>=0.27.0,<1.0.0",
+    "SQLAlchemy>=2.0.30,<3.0.0",
+    "pydantic>=2.7.0,<3.0.0",
+    "PyYAML>=6.0.1,<7.0.0",
+    "python-dotenv>=1.0.1,<2.0.0",
+    "packaging>=24.0",
+    "cvss>=3.2,<4.0",
+    "cryptography>=42.0.0",
+    "PySide6>=6.6.0,<7.0.0",
+    "typer>=0.12.0,<1.0.0",
+    "rich>=13.7.0,<15.0.0",
+    "fastapi>=0.111.0,<1.0.0",
+    "uvicorn>=0.30.0,<1.0.0",
+    "reportlab>=4.1.0,<6.0.0",
+    "Jinja2>=3.1.3,<4.0.0",
+    "Pillow>=10.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0,<10.0.0",
+    "pytest-asyncio>=0.23.0,<2.0.0",
+]
+
+[project.scripts]
+cvehunter = "app.cli.commands:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-v --tb=short"
